@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruleta del Saber Matemático</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Aplicación interactiva de ruleta de preguntas para evaluar estudiantes de primer año en matemáticas.">
+  <meta name="author" content="Antigravity Coding Assistant">
+  
+  <!-- Google Fonts para una tipografía moderna y temática arcade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Container con tema Arcade -->
+  <div id="app" class="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <h1 class="glow-text">RULETA DEL SABER</h1>
+      <p class="subtitle" id="header-subtitle">Evaluación de Matemática</p>
+      
+      <!-- Controles rápidos superiores -->
+      <div class="quick-controls">
+        <button id="btn-fullscreen" class="icon-btn" title="Pantalla Completa">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+        <button id="btn-sound-toggle" class="icon-btn" title="Silenciar/Activar Sonido">
+          <svg id="sound-icon-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3v18c-4.97 0-9-4.03-9-9s4.03-9 9-9zm0-2C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm6 11c0-1.66-1-3.07-2.45-3.7L14.4 9.75C15.35 10.15 16 11 16 12s-.65 1.85-1.6 2.25l1.15 1.45C17 15.07 18 13.66 18 12zm3 0c0-3.31-2-6.14-4.9-7.1l-.85 1.55C17.65 7.2 19 9.45 19 12s-1.35 4.8-3.75 5.55l.85 1.55C19 18.14 21 15.31 21 12z"/></svg>
+          <svg id="sound-icon-off" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.03c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <button id="btn-open-manager" class="nav-btn">Administrar Preguntas</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      
+      <!-- PANTALLA 1: CONFIGURACIÓN INICIAL -->
+      <section id="view-setup" class="card setup-card">
+        <h2>Configurá la Partida</h2>
+        <p class="instruction-text">Seleccioná los contenidos a evaluar para iniciar la ruleta.</p>
+        
+        <form id="setup-form">
+          <!-- Datos del estudiante -->
+          <div class="form-group">
+            <h3>Datos del Estudiante</h3>
+            <div class="form-field" style="margin-bottom: 0;">
+              <input type="text" id="setup-student-name" placeholder="Nombre del estudiante (opcional)..." class="custom-input" autocomplete="off">
+            </div>
+          </div>
+
+          
+          <!-- Selección de Año -->
+          <div class="form-group">
+            <h3>Año</h3>
+            <div class="form-field">
+              <select id="setup-year" class="custom-input" required>
+                <option value="1">1° Año</option>
+                <option value="2">2° Año</option>
+                <option value="3">3° Año</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Selección de Unidades -->
+          <div class="form-group">
+            <h3>1. Unidades Temáticas</h3>
+            <div class="checkbox-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="units" value="1" checked>
+                <span class="checkbox-box"></span>
+                <span class="checkbox-text">
+                  <strong>Unidad N° 1</strong>
+                  <span class="detail" id="label-unit-1">Números Naturales y Operaciones</span>
+                </span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="units" value="2" checked>
+                <span class="checkbox-box"></span>
+                <span class="checkbox-text">
+                  <strong>Unidad N° 2</strong>
+                  <span class="detail" id="label-unit-2">Divisibilidad</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Selección de Categorías (Información visual) -->
+          <div class="form-group">
+            <h3>2. Categorías del Juego</h3>
+            <p class="detail-text">Todas las categorías estarán presentes en las 5 secciones de la ruleta:</p>
+            <div class="categories-preview-grid">
+              <div class="category-preview-tag cat-definicion">
+                <span class="bullet"></span> Definición al hilo
+              </div>
+              <div class="category-preview-tag cat-verdadero_falso">
+                <span class="bullet"></span> Verdadero o Falso
+              </div>
+              <div class="category-preview-tag cat-calculo_rapido">
+                <span class="bullet"></span> Cálculo rápido
+              </div>
+              <div class="category-preview-tag cat-estrategia">
+                <span class="bullet"></span> Elige tu estrategia
+              </div>
+              <div class="category-preview-tag cat-comodin">
+                <span class="bullet"></span> Comodín (Explicáselo)
+              </div>
+            </div>
+          </div>
+
+          <div id="setup-warning" class="warning-alert hidden">
+            Debes seleccionar al menos una unidad para jugar.
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn btn-primary btn-large">¡COMENZAR JUEGO!</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PANTALLA 2: JUEGO ACTIVO -->
+      <section id="view-game" class="game-layout hidden">
+        
+        <!-- LADO IZQUIERDO: RULETA -->
+        <div class="game-wheel-section">
+          <!-- PESTAÑAS DE UNIDADES -->
+          <div id="unit-tabs-container" class="unit-tabs">
+            <!-- Pestañas dinámicas -->
+          </div>
+
+          <div class="wheel-outer-ring">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheel-canvas" width="450" height="450"></canvas>
+            <button id="btn-spin" class="spin-btn">GIRAR</button>
+          </div>
+        </div>
+
+        <!-- LADO DERECHO: DETALLES Y PREGUNTAS -->
+        <div class="game-details-section">
+          
+          <!-- Estado de Espera / Instrucción inicial -->
+          <div id="game-status-idle" class="card status-card">
+            <h3>¿Listo para evaluar?</h3>
+            <p>Presioná el botón <strong>GIRAR</strong> de la ruleta para seleccionar una categoría al azar y obtener una pregunta.</p>
+            <div class="stats-mini-panel" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="stat-item">
+                <span class="stat-value" id="stat-total-pool">0</span>
+                <span class="stat-label">En mazo</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="stat-answered-count">0</span>
+                <span class="stat-label">Correctas</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="stat-regular-count">0</span>
+                <span class="stat-label">Regulares</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="stat-incorrect-count">0</span>
+                <span class="stat-label">Incorrectas</span>
+              </div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+              <button id="btn-reset-game-pool" class="btn btn-secondary btn-sm" title="Reinicia las preguntas usadas para seguir evaluando">Reiniciar mazo</button>
+              <button id="btn-new-session" class="btn btn-primary btn-sm" title="Vuelve a la configuración inicial para evaluar a otro estudiante">Nueva Evaluación</button>
+            </div>
+          </div>
+
+          <!-- Animación de Giro en Proceso -->
+          <div id="game-status-spinning" class="card status-card hidden spinning-feedback">
+            <div class="spinner-loader"></div>
+            <h3>Girando la ruleta...</h3>
+            <p>¡Preparate para responder!</p>
+          </div>
+
+          <!-- TARJETA DE PREGUNTA (Se muestra cuando para la ruleta) -->
+          <div id="question-card" class="question-container hidden">
+            
+            <!-- Encabezado de la Tarjeta con Categoría y Unidad -->
+            <div class="question-card-header" id="question-header-color">
+              <div class="header-info">
+                <span class="badge" id="question-badge-unit">UNIDAD 1</span>
+                <span class="category-title" id="question-badge-category">Definición al Hilo</span>
+              </div>
+              <!-- Temporizador Circular de 1 Minuto -->
+              <div class="timer-circle-container">
+                <svg width="60" height="60" class="timer-svg">
+                  <circle cx="30" cy="30" r="26" class="timer-bg"></circle>
+                  <circle cx="30" cy="30" r="26" class="timer-progress" id="timer-progress-bar"></circle>
+                </svg>
+                <div class="timer-text" id="timer-countdown">60</div>
+              </div>
+            </div>
+
+            <!-- Cuerpo de la Tarjeta (Pregunta) -->
+            <div class="question-card-body">
+              <p class="question-text" id="question-display-text">Aquí va la pregunta...</p>
+              
+              <!-- Sección de Respuesta Sugerida (Oculta por defecto) -->
+              <div class="answer-section">
+                <button id="btn-toggle-answer" class="btn btn-info btn-sm">Mostrar Respuesta Sugerida</button>
+                <div id="answer-suggested" class="answer-content hidden">
+                  <h4>Guía / Respuesta Sugerida:</h4>
+                  <p id="answer-display-text">Aquí va la respuesta...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acciones de la Pregunta -->
+            <div class="question-card-footer" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+              <button id="btn-keep-question" class="btn btn-success" title="Registra como correcta y la retira de la lista">
+                Correcta
+              </button>
+              <button id="btn-regular-question" class="btn btn-warning" title="Registra como regular/incompleta y la retira de la lista">
+                Regular
+              </button>
+              <button id="btn-incorrect-question" class="btn btn-danger" title="Registra como incorrecta y la retira de la lista">
+                Incorrecta
+              </button>
+              <button id="btn-discard-question" class="btn btn-secondary" title="Vuelve a la ruleta sin marcar como evaluada" style="width: 100%; margin-top: 5px;">
+                Saltar (Volver al mazo)
+              </button>
+            </div>
+            
+          </div>
+          
+        </div>
+
+      </section>
+
+      <!-- PANTALLA 3: ADMINISTRADOR DE PREGUNTAS -->
+      <section id="view-manager" class="card manager-card hidden">
+        <div class="manager-header">
+          <h2>Administrador de Preguntas</h2>
+          <button id="btn-close-manager" class="btn btn-secondary">Volver al Juego</button>
+        </div>
+
+        <p class="instruction-text">Podés revisar la lista de preguntas, editarlas, eliminarlas y agregar nuevas. Los cambios se guardarán automáticamente en tu navegador.</p>
+
+        <!-- Controles de Mantenimiento / Backup -->
+        <div class="manager-backup-actions">
+          <div class="backup-left">
+            <button id="btn-export-questions" class="btn btn-secondary btn-sm" title="Descargar preguntas actuales como archivo JSON">Exportar a JSON</button>
+            <label for="import-file" class="btn btn-secondary btn-sm" style="display: inline-block; cursor: pointer;">
+              Importar desde JSON
+              <input type="file" id="import-file" accept=".json" style="display:none;">
+            </label>
+          </div>
+          <button id="btn-reset-defaults" class="btn btn-danger btn-sm" title="Restaurar base de datos a su estado original de fábrica">Restaurar Predeterminadas</button>
+        </div>
+
+        <!-- Formulario para Agregar/Editar Pregunta -->
+        <div class="form-container-card">
+          <h3 id="form-title">Agregar Nueva Pregunta</h3>
+          <form id="question-form">
+            <input type="hidden" id="form-question-id">
+            
+            <div class="form-row">
+
+              <div class="form-field">
+                <label for="form-year">Año:</label>
+                <select id="form-year" required>
+                  <option value="1">1° Año</option>
+                  <option value="2">2° Año</option>
+                  <option value="3">3° Año</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="form-unit">Unidad:</label>
+                <select id="form-unit" required>
+                  <option value="1">Unidad N° 1: Números Naturales y Operaciones</option>
+                  <option value="2">Unidad N° 2: Divisibilidad</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="form-category">Categoría:</label>
+                <select id="form-category" required>
+                  <option value="definicion">Definición al hilo</option>
+                  <option value="verdadero_falso">Verdadero o Falso</option>
+                  <option value="calculo_rapido">Cálculo rápido</option>
+                  <option value="estrategia">Elige tu estrategia</option>
+                  <option value="comodin">Comodín / Explicáselo a un compañero</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="form-text">Pregunta:</label>
+              <textarea id="form-text" rows="3" placeholder="Escribí la pregunta para el estudiante..." required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="form-answer">Respuesta sugerida / Guía de evaluación:</label>
+              <textarea id="form-answer" rows="2" placeholder="Opcional. Una guía de respuesta para el docente..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="btn-cancel-edit" class="btn btn-secondary hidden">Cancelar Edición</button>
+              <button type="submit" id="btn-submit-question" class="btn btn-primary">Guardar Pregunta</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filtros de la Tabla de Preguntas -->
+        <div class="table-filters">
+
+          <div class="filter-group">
+            <label for="filter-year">Filtrar Año:</label>
+            <select id="filter-year">
+              <option value="all">Todos los Años</option>
+              <option value="1">1° Año</option>
+              <option value="2">2° Año</option>
+              <option value="3">3° Año</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-unit">Filtrar Unidad:</label>
+            <select id="filter-unit">
+              <option value="all">Todas las Unidades</option>
+              <option value="1">Unidad N° 1</option>
+              <option value="2">Unidad N° 2</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-category">Filtrar Categoría:</label>
+            <select id="filter-category">
+              <option value="all">Todas las Categorías</option>
+              <option value="definicion">Definición al hilo</option>
+              <option value="verdadero_falso">Verdadero o Falso</option>
+              <option value="calculo_rapido">Cálculo rápido</option>
+              <option value="estrategia">Elige tu estrategia</option>
+              <option value="comodin">Comodín</option>
+            </select>
+          </div>
+          <div class="count-badge">
+            Total preguntas en base de datos: <strong id="db-total-count">0</strong>
+          </div>
+        </div>
+
+        <!-- Tabla de Preguntas -->
+        <div class="table-container">
+          <table class="questions-table">
+            <thead>
+              <tr>
+                <th style="width: 50px; text-align: center;">Activa</th>
+                <th style="width: 80px;">Año</th>
+                <th style="width: 80px;">Unidad</th>
+                <th style="width: 150px;">Categoría</th>
+                <th>Pregunta</th>
+                <th>Respuesta Sugerida</th>
+                <th style="width: 120px; text-align: center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="questions-table-body">
+              <!-- Carga dinámica -->
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- MODAL RESUMEN FINAL -->
+      <div id="summary-modal" class="modal-overlay hidden">
+        <div class="modal-content card">
+          <h2 id="summary-title" class="glow-text" style="font-size: 1.8rem; margin-bottom: 20px;">Resumen</h2>
+          <div id="summary-results-container" style="max-height: 50vh; overflow-y: auto; padding-right: 10px;">
+            <!-- Resultados dinámicos por unidad -->
+          </div>
+          <div class="action-row" style="margin-top: 30px; gap: 15px;">
+            <button id="btn-cancel-summary" class="btn btn-secondary">Atrás</button>
+            <button id="btn-confirm-new-session" class="btn btn-primary">Finalizar y Volver al Inicio</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer-bar">
+      <p>Creado para la evaluación dinámica de matemáticas. Usalo en pizarra o proyector.</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
